@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.gencyildizlar.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.gencyildizlar.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Sabit imza: anahtar depoda DEĞİL, GitHub Secrets'ta durur (EPA_KEYSTORE_B64, GY_KEYSTORE_PASS).
+    // Gizli değişkenler yoksa varsayılan hata ayıklama anahtarı kullanılır.
+    def ksPath = System.getenv('GY_KEYSTORE_PATH')
+    def ksPass = System.getenv('GY_KEYSTORE_PASS')
+    signingConfigs {
+        if (ksPath && ksPass) {
+            gy {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias 'gy'
+                keyPassword ksPass
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (ksPath && ksPass) signingConfig signingConfigs.gy
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    androidResources {
+        noCompress 'html'
+    }
+}
