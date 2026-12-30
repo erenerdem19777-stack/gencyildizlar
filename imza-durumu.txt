@@ -1,0 +1,3 @@
+anahtar uzunluk: 0
+şifre uzunluk: 0
+durum: gizli değişken eksik, varsayılan anahtar kullanıldı
